@@ -21,7 +21,7 @@ export interface Order {
   createdAt: Date;
   updatedAt: Date;
   // aggregations:
-  oderItems: OrderItem[];
+  orderItems: OrderItem[];
   productData: Product[];
 }
 

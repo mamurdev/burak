@@ -66,6 +66,7 @@ class OrderService {
     const orderItemsState = await Promise.all(promisedList);
     console.log("orderItemsState:", orderItemsState);
   }
+
   public async getMyOrders(
     member: Member,
     inquiry: OrderInquiry,
@@ -76,7 +77,7 @@ class OrderService {
     const result = await this.orderModel
       .aggregate([
         { $match: matches },
-        { $sort: { updateAt: -1 } },
+        { $sort: { updatedAt: -1 } },
         { $skip: (inquiry.page - 1) * inquiry.limit },
         { $limit: inquiry.limit },
         {
