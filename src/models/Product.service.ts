@@ -30,7 +30,7 @@ class ProductService {
     if (inquiry.productCollection)
       match.productCollection = inquiry.productCollection;
     if (inquiry.search)
-      match.productName = { $regex: new RegExp(inquiry.search, "i") };
+      match.productName = { $regex: new RegExp(inquiry.search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i")};
 
     const sort: T =
       inquiry.order === "productPrice"
